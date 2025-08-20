@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Sensación Térmica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            text-align: center;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        #resultado {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Calculadora de Sensación Térmica</h2>
+        <p>Introduce la temperatura y la humedad para calcular la sensación térmica.</p>
+
+        <label for="temperatura">Temperatura (°C):</label>
+        <input type="number" id="temperatura" placeholder="Ej: 30">
+
+        <label for="humedad">Humedad Relativa (%):</label>
+        <input type="number" id="humedad" placeholder="Ej: 60">
+
+        <button onclick="calcular()">Calcular</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function calcular() {
+            const temperatura = parseFloat(document.getElementById('temperatura').value);
+            const humedad = parseFloat(document.getElementById('humedad').value);
+
+            // Validar que los datos sean números válidos
+            if (isNaN(temperatura) || isNaN(humedad)) {
+                document.getElementById('resultado').innerText = "Por favor, introduce números válidos.";
+                return;
+            }
+
+            // Fórmula simplificada para la sensación térmica
+            const sensacion_termica = 0.81 * temperatura + 0.01 * humedad * (0.99 * temperatura - 14.3) + 46.3;
+            
+            // Mostrar el resultado
+            document.getElementById('resultado').innerText = `La sensación térmica es de aproximadamente ${sensacion_termica.toFixed(1)} °C.`;
+        }
+    </script>
+
+</body>
+</html>

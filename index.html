@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensación Térmica</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4caf50">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0; padding: 20px;
+      background: #f4f4f4;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      max-width: 400px;
+      margin: auto;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 100px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sensación Térmica</h1>
+    <p>Introduce temperatura (°C) y humedad (%)</p>
+    <input type="number" id="temp" placeholder="°C">
+    <input type="number" id="humedad" placeholder="%HR"><br>
+    <button onclick="calcular()">Calcular</button>
+    <div id="resultado">--</div>
+  </div>
+
+  <script>
+    function calcular() {
+      const T = parseFloat(document.getElementById('temp').value);
+      const H = parseFloat(document.getElementById('humedad').value);
+      const res = document.getElementById('resultado');
+
+      if (isNaN(T) || isNaN(H)) {
+        res.textContent = "Introduce valores válidos";
+        res.style.background = "none";
+        return;
+      }
+
+      // Fórmula índice de calor (simplificada NOAA)
+      const HI = -8.784695 + 1.61139411*T + 2.338549*H
+               - 0.14611605*T*H - 0.01230809*T*T
+               - 0.01642482*H*H + 0.00221173*T*T*H
+               + 0.00072546*T*H*H - 0.00000358*T*T*H*H;
+
+      res.textContent = `Sensación: ${HI.toFixed(1)} °C`;
+
+      // Colores de alerta
+      if (HI < 27) { res.style.background = "#4caf50"; res.style.color="white"; }
+      else if (HI < 32) { res.style.background = "#ffeb3b"; res.style.color="black"; }
+      else if (HI < 41) { res.style.background = "#ff5722"; res.style.color="white"; }
+      else { res.style.background = "#9c27b0"; res.style.color="white"; }
+    }
+
+    // Registro del Service Worker
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+</body>
+</html>
